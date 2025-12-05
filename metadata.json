@@ -1,0 +1,8 @@
+{
+  "name": "Vak AI Practice Hub",
+  "description": "A split-screen coding platform with a multimodal AI mentor that sees your code, guides you socratically, and generates real-time visual explanations.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}

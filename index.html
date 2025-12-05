@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MentorAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      mermaid.initialize({ 
+        startOnLoad: false, 
+        suppressErrorRendering: true,
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#4f46e5',
+          primaryTextColor: '#e0e7ff',
+          primaryBorderColor: '#6366f1',
+          lineColor: '#818cf8',
+          secondaryColor: '#f59e0b',
+          tertiaryColor: '#10b981',
+          mainBkg: '#1e293b',
+          nodeBorder: '#475569'
+        },
+        securityLevel: 'loose',
+        flowchart: { curve: 'basis' }
+      });
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              gray: {
+                750: '#2d3748',
+                850: '#1a202c',
+                950: '#0d1117',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a202c; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4a5568; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #718096; 
+      }
+      
+      /* Code Editor Syntax Colors - using short class names to avoid HTML injection issues */
+      .tok-kw { color: #f472b6; font-weight: bold; } /* pink-400 */
+      .tok-str { color: #4ade80; } /* green-400 */
+      .tok-num { color: #fdba74; } /* orange-300 */
+      .tok-fn { color: #93c5fd; } /* blue-300 */
+      .tok-com { color: #6b7280; font-style: italic; } /* gray-500 */
+      .tok-typ { color: #22d3ee; } /* cyan-400 */
+
+      /* Mermaid Custom Classes */
+      .green rect, .green polygon, .green circle { fill: #059669 !important; stroke: #34d399 !important; stroke-width: 2px; }
+      .red rect, .red polygon, .red circle { fill: #b91c1c !important; stroke: #f87171 !important; stroke-width: 2px; }
+      .blue rect, .blue polygon, .blue circle { fill: #1d4ed8 !important; stroke: #60a5fa !important; stroke-width: 2px; }
+      .orange rect, .orange polygon, .orange circle { fill: #d97706 !important; stroke: #fbbf24 !important; stroke-width: 2px; }
+
+      /* Crucial fix for Pan/Zoom: Allow SVG to take natural size */
+      .mermaid svg {
+        height: auto;
+        max-width: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-950 text-white overflow-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
